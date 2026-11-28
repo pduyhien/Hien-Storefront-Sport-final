@@ -26,7 +26,11 @@
         </div>
       </div>
     {%- endif -%}
-    {% if product.available and settings.quick_add or settings.mobile_quick_add %}
+    {% if section.settings.hien_quick_view != nil %}
+      {% if section.settings.hien_quick_view and product.available %}
+        {% render 'quick-add', product: product, section_id: section.id, quick_view: true %}
+      {% endif %}
+    {% elsif product.available and settings.quick_add or settings.mobile_quick_add %}
       {% render 'quick-add', product: product, section_id: section.id %}
     {% endif %}
   {% endunless %}

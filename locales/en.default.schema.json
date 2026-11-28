@@ -254,6 +254,11 @@
     "show_physical_stores_help": "Also list locations marked as a physical storefront that have the product in stock, even when they don't offer pickup."
   },
   "names": {
+    "hien_winter_trends": "Hien Hot Winter Trends",
+    "hien_card_actions": "Hien Card Actions",
+    "hien_favorites": "Hien Favorites",
+    "hien_home_footer": "Hien Home Footer",
+    "hien_footer_links": "Hien Footer Links",
     "column": "Column",
     "product_title": "Product title",
     "custom_liquid": "Custom Liquid",
@@ -423,6 +428,9 @@
     "comparison_slider": "Comparison slider"
   },
   "options": {
+    "hien_standard": "Standard hero",
+    "hien_primary_hero": "Hien campaign hero",
+    "hien_gift_guide": "Hien Gift Guide",
     "above_carousel": "Above carousel",
     "accent": "Accent",
     "all": "All",
@@ -748,6 +756,26 @@
     "below_media": "Below media"
   },
   "settings": {
+    "hien_eyebrow": "Intro label",
+    "hien_description": "Description",
+    "hien_card_gallery": "Show product image galleries",
+    "hien_quick_view": "Show Quick view",
+    "hien_maximum_width": "Maximum width",
+    "hien_grid_gap": "Grid gap",
+    "hien_overlay_opacity": "Overlay opacity",
+    "hien_campaign_background": "Background color",
+    "hien_campaign_text": "Text color",
+    "hien_show_favorite": "Show favorites",
+    "hien_empty_text": "Empty list message",
+    "hien_show_signup": "Show newsletter form",
+    "hien_first_link_label": "First link label",
+    "hien_first_link_url": "First link URL",
+    "hien_second_link_label": "Second link label",
+    "hien_second_link_url": "Second link URL",
+    "hien_hero_style": "Homepage hero layout",
+    "hien_hero_desktop_height": "Maximum desktop height",
+    "hien_hero_image_height": "Desktop height as a percentage of viewport width",
+    "hien_hero_mobile_height": "Minimum mobile height",
     "accordion": "Accordion",
     "account": "Account",
     "actions_display_style": "Menu style",

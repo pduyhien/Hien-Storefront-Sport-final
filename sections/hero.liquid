@@ -461,13 +461,19 @@
 
 <div
   id="Hero-{{ section.id }}"
+  {% if request.page_type == 'index' and section.settings.hien_hero_style != blank and section.settings.hien_hero_style != 'standard' %}
+    data-hien-hero="{{ section.settings.hien_hero_style }}"
+  {% endif %}
   class="hero{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}{% if section.blocks.size == 0 and section.settings.section_height == 'auto' %} hero--no-blocks-auto-height{% endif %}{% if section.settings.stack_media_on_mobile %} hero--stack-mobile{% endif %}"
   style="
     --hero-border-style: {{ section.settings.border }};
     --hero-border-width: {{ section.settings.border_width }}px;
     --hero-border-opacity: {{ section.settings.border_opacity }}%;
     --blur-opacity: {{ section.settings.reflection_opacity | divided_by: 100.0 }};
-    {% if section.settings.section_height == 'custom' %}
+    {% if request.page_type == 'index' and section.settings.hien_hero_style != blank and section.settings.hien_hero_style != 'standard' %}
+      --hero-min-height: clamp({{ section.settings.hien_mobile_height }}px, {{ section.settings.hien_width_ratio }}vw, {{ section.settings.hien_desktop_height }}px);
+      --hien-hero-mobile-height: {{ section.settings.hien_mobile_height }}px;
+    {% elsif section.settings.section_height == 'custom' %}
       --hero-min-height: {{ section.settings.section_height_custom }}svh;
     {% elsif section.settings.section_height == "full-screen" %}
        --hero-min-height: 100svh;
@@ -1162,6 +1168,38 @@
       "default": 50,
       "unit": "%",
       "visible_if": "{{ section.settings.section_height == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "hien_hero_style",
+      "label": "t:settings.hien_hero_style",
+      "options": [
+        { "value": "standard", "label": "t:options.hien_standard" },
+        { "value": "primary", "label": "t:options.hien_primary_hero" },
+        { "value": "gift", "label": "t:options.hien_gift_guide" }
+      ],
+      "default": "standard"
+    },
+    {
+      "type": "range",
+      "id": "hien_desktop_height",
+      "label": "t:settings.hien_hero_desktop_height",
+      "min": 460, "max": 800, "step": 10, "unit": "px", "default": 540,
+      "visible_if": "{{ section.settings.hien_hero_style != 'standard' }}"
+    },
+    {
+      "type": "range",
+      "id": "hien_width_ratio",
+      "label": "t:settings.hien_hero_image_height",
+      "min": 25, "max": 55, "step": 1, "unit": "%", "default": 33,
+      "visible_if": "{{ section.settings.hien_hero_style != 'standard' }}"
+    },
+    {
+      "type": "range",
+      "id": "hien_mobile_height",
+      "label": "t:settings.hien_hero_mobile_height",
+      "min": 280, "max": 460, "step": 10, "unit": "px", "default": 390,
+      "visible_if": "{{ section.settings.hien_hero_style != 'standard' }}"
     },
     {
       "type": "header",

@@ -8,6 +8,12 @@
  * ------------------------------------------------------------
  */
 {
+  "hien": {
+    "save_product": "Save {{ title }}",
+    "remove_product": "Remove {{ title }} from favorites",
+    "quick_view": "Quick view",
+    "newsletter_policy": "See how we handle your information in our"
+  },
   "accessibility": {
     "account": "Account",
     "active_filters": "Active filters:",

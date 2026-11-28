@@ -4,6 +4,7 @@
   @param {object} product - The product object
   @param {string} section_id - The section ID
   @param {object} [block] - The block object
+  @param {boolean} [quick_view] - Always open the native options modal for this card
 {%- enddoc -%}
 
 {% liquid
@@ -53,6 +54,12 @@
     assign initial_button = 'choose'
     assign render_add = false
     assign render_choose = true
+  endif
+  if quick_view and uses_selling_plans == false
+    assign initial_button = 'choose'
+    assign render_choose = true
+    assign render_add = false
+    assign choose_options_text = 'hien.quick_view' | t
   endif
 %}
 
@@ -130,7 +137,7 @@
 
   {% if render_choose %}
     <button
-      class="button quick-add__button quick-add__button--choose add-to-cart-button"
+      class="button quick-add__button quick-add__button--choose add-to-cart-button{% if quick_view and uses_selling_plans == false %} hien-quick-view{% endif %}"
       name="add"
       on:click="quick-add-component/handleClick"
     >
