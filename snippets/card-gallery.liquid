@@ -13,8 +13,10 @@
   assign block_settings = block.settings
   assign image_sizes = '(min-width: 750px) 50vw, 100vw'
   assign card_carousel = settings.product_card_carousel
+  assign gallery_infinite = true
   if section.settings.hien_card_gallery != nil
     assign card_carousel = section.settings.hien_card_gallery
+    assign gallery_infinite = false
     assign image_sizes = '(min-width: 1500px) 345px, (min-width: 750px) 25vw, 48vw'
   endif
 
@@ -217,6 +219,7 @@
           slides: slides,
           slide_count: media_list_to_show.size,
           show_arrows: show_arrows,
+          infinite: gallery_infinite,
           attributes: slideshow_attributes
         %}
       {%- endif -%}

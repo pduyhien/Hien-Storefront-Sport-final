@@ -287,11 +287,16 @@
   overflow-wrap: anywhere;
 }
 
+.hien-trends .card-gallery slideshow-arrows {
+  mix-blend-mode: normal;
+}
+
 .hien-trends .card-gallery slideshow-component:not([disabled='true']) slideshow-arrows .slideshow-control {
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
+  border: 1px solid #dce1e7;
   border-radius: 50%;
   background: #fff;
   color: #142b4a;
