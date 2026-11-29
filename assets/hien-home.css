@@ -94,6 +94,15 @@
   --peek-next-slide-size: 0px;
 }
 
+@media (750px <= width < 1024px) {
+  .hien-home :is([id$="__product_list_fa6P9H"], [id$="__hien_shop_icons"]) .resource-list__slide {
+    --hien-tablet-columns: min(var(--column-count, 4), 4);
+    --slide-width: calc(
+      (100% - var(--resource-list-column-gap) * (var(--hien-tablet-columns) - 1)) / var(--hien-tablet-columns)
+    );
+  }
+}
+
 .hien-home :is([id$="__product_list_fa6P9H"], [id$="__hien_shop_icons"]) slideshow-component.resource-list__carousel > slideshow-container {
   display: flex;
   flex-direction: column;

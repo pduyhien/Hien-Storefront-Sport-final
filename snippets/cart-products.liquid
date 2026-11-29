@@ -16,6 +16,10 @@
 
 {% liquid
   assign block_settings = block.settings
+  assign empty_cart_destination = settings.empty_cart_button_link | default: routes.all_products_collection_url
+  if context == 'drawer' and request.page_type == 'index'
+    assign empty_cart_destination = collections['hien-collection'].url | default: routes.root_url
+  endif
 %}
 
 {%- if block_settings.input_style == 'custom' -%}
@@ -66,7 +70,7 @@
 
     <a
       class="button cart-items__empty-button"
-      href="{{ settings.empty_cart_button_link | default: routes.all_products_collection_url }}"
+      href="{{ empty_cart_destination | escape }}"
     >
       <span class="button-text">
         {{ 'actions.continue_shopping' | t }}

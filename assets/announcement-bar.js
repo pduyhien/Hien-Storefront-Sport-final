@@ -28,7 +28,15 @@ export class AnnouncementBar extends Component {
     this.addEventListener('mouseleave', this.resume);
     document.addEventListener('visibilitychange', this.#handleVisibilityChange);
 
-    this.play();
+    this.resume();
+  }
+
+  disconnectedCallback() {
+    this.suspend();
+    this.removeEventListener('mouseenter', this.suspend);
+    this.removeEventListener('mouseleave', this.resume);
+    document.removeEventListener('visibilitychange', this.#handleVisibilityChange);
+    super.disconnectedCallback();
   }
 
   next() {
@@ -46,10 +54,11 @@ export class AnnouncementBar extends Component {
   play(interval = this.autoplayInterval) {
     if (!this.autoplay) return;
 
+    this.suspend();
     this.paused = false;
 
     this.#interval = setInterval(() => {
-      if (this.matches(':hover') || document.hidden) return;
+      if (this.matches(':hover, :focus-within') || document.hidden) return;
 
       this.next();
     }, interval);
@@ -83,9 +92,8 @@ export class AnnouncementBar extends Component {
    * Resumes automatic slide playback if autoplay is enabled.
    */
   resume() {
-    if (!this.autoplay || this.paused) return;
+    if (this.paused || document.hidden) return;
 
-    this.pause();
     this.play();
   }
 
@@ -122,7 +130,7 @@ export class AnnouncementBar extends Component {
   /**
    * Pause the slideshow when the page is hidden.
    */
-  #handleVisibilityChange = () => (document.hidden ? this.pause() : this.resume());
+  #handleVisibilityChange = () => (document.hidden ? this.suspend() : this.resume());
 }
 
 if (!customElements.get('announcement-bar-component')) {
