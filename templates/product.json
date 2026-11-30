@@ -87,6 +87,14 @@
             "padding-inline-end": 0
           },
           "blocks": {
+            "custom_liquid_UCEMN6": {
+              "type": "custom-liquid",
+              "name": "t:names.custom_liquid",
+              "settings": {
+                "custom_liquid": "{% if product != blank %}\n  <a href=\"{{ product.url | escape }}?judgeme_review_source=shareable-link#judgeme\" style=\"text-decoration: underline; text-underline-offset: .18em;\">Write a product review</a>\n{% endif %}"
+              },
+              "blocks": {}
+            },
             "judge_me_reviews_preview_badge_6maRnD": {
               "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
               "settings": {}
@@ -317,6 +325,7 @@
             }
           },
           "block_order": [
+            "custom_liquid_UCEMN6",
             "judge_me_reviews_preview_badge_6maRnD",
             "group_icgrde",
             "divider_VJhene",
