@@ -12,6 +12,15 @@
     "main": {
       "type": "product-information",
       "blocks": {
+        "judge_me_reviews_review_widget_VPXXh9": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        },
         "disclosures_g9mWze": {
           "type": "disclosures",
           "name": "t:names.disclosures",
@@ -94,10 +103,6 @@
                 "custom_liquid": "{% if product != blank %}\n  <a href=\"{{ product.url | escape }}?judgeme_review_source=shareable-link#judgeme\" style=\"text-decoration: underline; text-underline-offset: .18em;\">Write a product review</a>\n{% endif %}"
               },
               "blocks": {}
-            },
-            "judge_me_reviews_preview_badge_6maRnD": {
-              "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-              "settings": {}
             },
             "group_icgrde": {
               "type": "group",
@@ -326,7 +331,6 @@
           },
           "block_order": [
             "custom_liquid_UCEMN6",
-            "judge_me_reviews_preview_badge_6maRnD",
             "group_icgrde",
             "divider_VJhene",
             "variant_picker_R3rGDr",
@@ -337,6 +341,7 @@
         }
       },
       "block_order": [
+        "judge_me_reviews_review_widget_VPXXh9",
         "disclosures_g9mWze"
       ],
       "settings": {
