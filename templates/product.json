@@ -6,7 +6,8 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */{
+ */
+{
   "sections": {
     "main": {
       "type": "product-information",
@@ -298,6 +299,13 @@
                 "padding-inline-end": 0
               },
               "blocks": {}
+            },
+            "hien_print_note": {
+              "type": "custom-liquid",
+              "name": "Hien Product Metafield",
+              "settings": {
+                "custom_liquid": "{%- assign hien_note = product.metafields.hien.print_note.value -%}\n{%- assign hien_necklines = product.metafields.shopify.neckline.value -%}\n{%- if hien_note != blank -%}\n  <p><strong>Print note</strong> {{ hien_note | escape }}</p>\n{%- elsif hien_necklines != blank -%}\n  <p><strong>Neckline</strong> {% for neckline in hien_necklines %}{{ neckline.label.value | escape }}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>\n{%- endif -%}"
+              }
             }
           },
           "block_order": [
@@ -305,7 +313,8 @@
             "divider_VJhene",
             "variant_picker_R3rGDr",
             "buy_buttons_eYQEYi",
-            "text_aEtTtq"
+            "text_aEtTtq",
+            "hien_print_note"
           ]
         }
       },
