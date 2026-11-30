@@ -104,18 +104,23 @@
     "variant_button_radius": 14,
     "variant_button_width": "equal-width-buttons",
     "content_for_index": [],
-    "color_palette": {
-      "background": "#ffffff",
-      "foreground": "#000000",
-      "color1": "#d71920",
-      "color2": "#dfdfdf"
-    },
     "blocks": {
       "460651830516154055": {
         "type": "shopify://apps/lumise-product-personalizer/blocks/app-embed/01a1ee7f-470b-7a40-9dc5-197abcac2c62",
         "disabled": false,
         "settings": {}
+      },
+      "14060646107696862457": {
+        "type": "shopify://apps/judge-me-reviews/blocks/judgeme_core/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+        "disabled": false,
+        "settings": {}
       }
+    },
+    "color_palette": {
+      "background": "#ffffff",
+      "foreground": "#000000",
+      "color1": "#d71920",
+      "color2": "#dfdfdf"
     }
   },
   "presets": {
