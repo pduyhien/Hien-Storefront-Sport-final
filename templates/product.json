@@ -12,15 +12,6 @@
     "main": {
       "type": "product-information",
       "blocks": {
-        "judge_me_reviews_review_widget_VPXXh9": {
-          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "settings": {
-            "review_data": "sample_data",
-            "max_width": 1200,
-            "show_shop_reviews": false,
-            "empty_state": "empty_widget"
-          }
-        },
         "disclosures_g9mWze": {
           "type": "disclosures",
           "name": "t:names.disclosures",
@@ -96,6 +87,10 @@
             "padding-inline-end": 0
           },
           "blocks": {
+            "judge_me_reviews_preview_badge_iGf8zd": {
+              "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+              "settings": {}
+            },
             "custom_liquid_UCEMN6": {
               "type": "custom-liquid",
               "name": "t:names.custom_liquid",
@@ -330,6 +325,7 @@
             }
           },
           "block_order": [
+            "judge_me_reviews_preview_badge_iGf8zd",
             "custom_liquid_UCEMN6",
             "group_icgrde",
             "divider_VJhene",
@@ -341,7 +337,6 @@
         }
       },
       "block_order": [
-        "judge_me_reviews_review_widget_VPXXh9",
         "disclosures_g9mWze"
       ],
       "settings": {
@@ -501,10 +496,10 @@
     "17960235937199caf1": {
       "type": "_blocks",
       "blocks": {
-        "judge_me_reviews_review_widget_QkM4Pf": {
+        "judge_me_reviews_review_widget_XampPL": {
           "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
           "settings": {
-            "review_data": "sample_data",
+            "review_data": "real_data",
             "max_width": 1200,
             "show_shop_reviews": false,
             "empty_state": "empty_widget"
@@ -512,7 +507,7 @@
         }
       },
       "block_order": [
-        "judge_me_reviews_review_widget_QkM4Pf"
+        "judge_me_reviews_review_widget_XampPL"
       ],
       "settings": {
         "content_direction": "column",
