@@ -131,16 +131,16 @@
                   "type": "text",
                   "name": "t:names.product_title",
                   "settings": {
-                    "text": "<h1>{{ closest.product.title }}</h1>",
+                    "text": "<h1><strong>{{ closest.product.title }}</strong></h1>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left",
-                    "type_preset": "h3",
+                    "type_preset": "custom",
                     "font": "var(--font-body--family)",
-                    "font_size": "1rem",
+                    "font_size": "2rem",
                     "line_height": "normal",
                     "letter_spacing": "normal",
-                    "case": "none",
+                    "case": "uppercase",
                     "wrap": "pretty",
                     "text_color": "",
                     "background": false,
@@ -246,6 +246,7 @@
               "blocks": {
                 "quantity": {
                   "type": "quantity",
+                  "disabled": true,
                   "static": true,
                   "settings": {
                     "input_style": "default",
@@ -270,6 +271,7 @@
                 },
                 "accelerated-checkout": {
                   "type": "accelerated-checkout",
+                  "disabled": true,
                   "static": true,
                   "settings": {},
                   "blocks": {}
@@ -308,7 +310,8 @@
               "name": "Hien Product Metafield",
               "settings": {
                 "custom_liquid": "{%- assign hien_note = product.metafields.hien.print_note.value -%}\n{%- assign hien_necklines = product.metafields.shopify.neckline.value -%}\n{%- if hien_note != blank -%}\n  <p><strong>Print note</strong> {{ hien_note | escape }}</p>\n{%- elsif hien_necklines != blank -%}\n  <p><strong>Neckline</strong> {% for neckline in hien_necklines %}{{ neckline.label.value | escape }}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>\n{%- endif -%}"
-              }
+              },
+              "blocks": {}
             }
           },
           "block_order": [
