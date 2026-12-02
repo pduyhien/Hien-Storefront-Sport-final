@@ -134,7 +134,7 @@
               "type": "button",
               "name": "Hien Nano 2.0 link",
               "settings": {
-                "label": "Shop Hien Tee",
+                "label": "Hien",
                 "link": "shopify://products/crewneck-sweatshirt",
                 "open_in_new_tab": false,
                 "style_class": "button-custom",
